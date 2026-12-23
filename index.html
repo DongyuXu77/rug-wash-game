@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#141820" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f1f5f9" media="(prefers-color-scheme: light)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="description" content="超解压洗毛毯互动小游戏：用大水管、泡沫剂、平推铲、高压枪和吸水机，把脏兮兮的地毯洗到焕然一新！" />
+  <title>超解压洗毛毯工坊 · Rug Wash ASMR</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --content: #f4f7fb;
+      --border: #d8e0eb;
+      --card-border: #e5ebf3;
+      --fg: #141c27;
+      --muted: #5d6b7d;
+      --primary: #0ea5e9;
+      --primary-fg: #ffffff;
+      --success: #10b981;
+      --foam-bar: #38bdf8;
+      --dry-bar: #6366f1;
+      --warn: #f59e0b;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="dark"] {
+      --bg: #11151c;
+      --card: #1a202a;
+      --content: #222936;
+      --border: #2f3848;
+      --card-border: #283140;
+      --fg: #eef3f9;
+      --muted: #93a1b5;
+      --primary: #38bdf8;
+      --primary-fg: #082032;
+      --success: #34d399;
+      --foam-bar: #7dd3fc;
+      --dry-bar: #818cf8;
+      --warn: #fbbf24;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      overscroll-behavior: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: max(10px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Header */
+    .header {
+      padding: 12px 14px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      min-width: 0;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn, .ctrl-select {
+      appearance: none;
+      background: var(--content);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color 140ms ease, transform 120ms ease;
+    }
+    .ctrl-select {
+      padding-right: 24px;
+      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+    .ctrl-btn:hover, .ctrl-select:hover {
+      border-color: var(--primary);
+    }
+    .ctrl-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Metrics */
+    .metrics {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+    @media (min-width: 640px) {
+      .app { padding: 18px 20px; gap: 12px; }
+      .header { padding: 14px 16px; }
+      .brand-title { font-size: 16px; }
+      .metrics { grid-template-columns: 5fr 7fr; gap: 12px; }
+    }
+    .metric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    .metric-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+    .bar-track {
+      height: 10px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 200ms ease;
+    }
+    .sub-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .sub-card {
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+    .sub-card .bar-track {
+      height: 5px;
+      border: none;
+      background: var(--card);
+    }
+    .muted { color: var(--muted); }
+
+    /* Main Stage */
+    .stage-panel {
+      padding: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .stage-panel { padding: 12px; }
+    }
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 900 / 560;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      touch-action: none;
+    }
+    #stage-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: none;
+      touch-action: none;
+    }
+
+    .floating-tip {
+      pointer-events: none;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+      opacity: 0;
+      transition: opacity 260ms ease;
+      white-space: nowrap;
+      max-width: 92%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .compare-badge {
+      pointer-events: none;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--warn);
+      color: #111;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      display: none;
+    }
+    .compare-badge.show { display: block; }
+
+    /* Win Modal */
+    .win-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 20;
+    }
+    .win-overlay.show { display: flex; }
+    .win-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      animation: popIn 300ms cubic-bezier(.22,1.25,.36,1) forwards;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .win-emoji { font-size: 36px; line-height: 1; }
+    .win-title { margin: 10px 0 4px; font-size: 18px; font-weight: 800; }
+    .win-desc { margin: 0; font-size: 12px; color: var(--muted); }
+    .win-stats {
+      margin: 14px 0;
+      padding: 10px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .win-stat-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .win-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .win-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      cursor: pointer;
+    }
+    .win-btn.primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: transparent;
+    }
+
+    /* 5-Tool Dock */
+    .dock-panel {
+      padding: 8px;
+    }
+    @media (min-width: 640px) {
+      .dock-panel { padding: 12px; }
+    }
+    .dock-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    @media (min-width: 640px) {
+      .dock-grid { gap: 10px; }
+    }
+    .tool-btn {
+      appearance: none;
+      background: var(--content);
+      color: var(--fg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 4px;
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 140ms cubic-bezier(.22,1,.36,1), box-shadow 140ms ease, border-color 140ms ease;
+    }
+    @media (min-width: 640px) {
+      .tool-btn {
+        padding: 10px 12px;
+        align-items: flex-start;
+        text-align: left;
+        min-height: 76px;
+      }
+    }
+    .tool-btn:hover { transform: translateY(-2px); }
+    .tool-btn:active { transform: scale(0.96); }
+    .tool-btn[data-active="true"] {
+      border-color: var(--primary);
+      background: var(--card);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22);
+    }
+    .tool-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    @media (min-width: 640px) {
+      .tool-head { justify-content: space-between; }
+    }
+    .tool-emoji { font-size: 22px; line-height: 1; }
+    .tool-key {
+      display: none;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+    .tool-name { font-size: 12px; font-weight: 700; line-height: 1.2; }
+    .tool-desc {
+      display: none;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+    @media (min-width: 640px) {
+      .tool-key { display: inline; }
+    }
+    @media (min-width: 780px) {
+      .tool-desc { display: block; }
+    }
+
+    .pulse-ring {
+      animation: pulseSoft 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.42); }
+      50% { box-shadow: 0 0 0 6px rgba(14, 165, 233, 0); }
+    }
+
+    .btn-label { display: none; }
+    @media (min-width: 560px) {
+      .btn-label { display: inline; }
+    }
+
+    .footer-tip {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header & Progress -->
+    <header class="panel header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">🫧</div>
+          <div class="brand-text">
+            <h1 class="brand-title">超解压洗毛毯工坊</h1>
+            <p id="status-hint" class="brand-sub">大水管打湿 → 泡沫剂起泡 → 平推铲刮泥 → 高压枪冲净 → 吸水机抽干</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <select id="rug-select" class="ctrl-select" aria-label="选择地毯款式">
+            <option value="0">🏮 波斯复古红毯</option>
+            <option value="1">🍵 奶油棋盘绒毯</option>
+            <option value="2">🌅 落日波浪艺术毯</option>
+            <option value="3">🐱 星空萌猫长毛毯</option>
+          </select>
+
+          <button id="btn-scan" type="button" class="ctrl-btn" title="高亮显示残留污渍和水分 (快捷键 H)">
+            <span>🔍</span><span class="btn-label">透视</span>
+          </button>
+
+          <button id="btn-compare" type="button" class="ctrl-btn" title="按住查看清洗前的脏地毯">
+            <span>👀</span><span class="btn-label">对比</span>
+          </button>
+
+          <button id="btn-sound" type="button" class="ctrl-btn" title="开关 ASMR 音效 (快捷键 M)">
+            <span id="sound-icon">🔊</span><span class="btn-label" id="sound-label">音效</span>
+          </button>
+
+          <button id="btn-theme" type="button" class="ctrl-btn" title="切换深色/浅色主题">
+            <span id="theme-icon">🌙</span>
+          </button>
+
+          <button id="btn-reset" type="button" class="ctrl-btn" title="重新弄脏这块地毯">
+            <span>🔄</span><span class="btn-label">重洗</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div>
+          <div class="metric-row">
+            <span style="font-weight:600;">✨ 总体焕新度</span>
+            <span id="pct-total" class="metric-val" style="color:var(--primary);">0%</span>
+          </div>
+          <div class="bar-track">
+            <div id="bar-total" class="bar-fill" style="background:var(--primary);"></div>
+          </div>
+        </div>
+
+        <div class="sub-metrics">
+          <div class="sub-card">
+            <div class="metric-row">
+              <span class="muted">去污</span>
+              <span id="pct-dirt" class="metric-val">0%</span>
+            </div>
+            <div class="bar-track">
+              <div id="bar-dirt" class="bar-fill" style="background:var(--success);"></div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <div class="metric-row">
+              <span class="muted">泡沫</span>
+              <span id="pct-foam" class="metric-val">0%</span>
+            </div>
+            <div class="bar-track">
+              <div id="bar-foam" class="bar-fill" style="background:var(--foam-bar);"></div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <div class="metric-row">
+              <span class="muted">干爽</span>
+              <span id="pct-dry" class="metric-val">100%</span>
+            </div>
+            <div class="bar-track">
+              <div id="bar-dry" class="bar-fill" style="width:100%; background:var(--dry-bar);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Interactive Wash Bay Canvas -->
+    <main class="panel stage-panel">
+      <div id="stage-wrap" class="stage-wrap">
+        <canvas id="stage-canvas" width="900" height="560"></canvas>
+        <div id="floating-tip" class="floating-tip"></div>
+        <div id="compare-badge" class="compare-badge">📸 清洗前原貌</div>
+
+        <div id="win-modal" class="win-overlay">
+          <div class="win-card">
+            <div class="win-emoji">✨🧽✨</div>
+            <h2 class="win-title">地毯焕然一新！</h2>
+            <p class="win-desc">污渍全消、泡沫冲净、绒毛蓬松干爽，太治愈啦！</p>
+            <div class="win-stats">
+              <div>
+                <div class="muted">清洗用时</div>
+                <div id="win-time" class="win-stat-num">00:00</div>
+              </div>
+              <div>
+                <div class="muted">已清洗地毯</div>
+                <div id="win-count" class="win-stat-num">1 块</div>
+              </div>
+            </div>
+            <div class="win-actions">
+              <button id="btn-keep-admire" type="button" class="win-btn">继续欣赏</button>
+              <button id="btn-next-rug" type="button" class="win-btn primary">洗下一块 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 5 Tools Dock -->
+    <section class="panel dock-panel">
+      <div class="dock-grid" id="tool-dock">
+        <button type="button" class="tool-btn" data-tool="hose" data-active="true">
+          <div class="tool-head"><span class="tool-emoji">🚿</span><span class="tool-key">1</span></div>
+          <div class="tool-name">大水管</div>
+          <div class="tool-desc">打湿泥垢 · 冲洗泡沫</div>
+        </button>
+
+        <button type="button" class="tool-btn" data-tool="foam" data-active="false">
+          <div class="tool-head"><span class="tool-emoji">🫧</span><span class="tool-key">2</span></div>
+          <div class="tool-name">泡沫剂</div>
+          <div class="tool-desc">绵密泡泡 · 溶解深污</div>
+        </button>
+
+        <button type="button" class="tool-btn" data-tool="squeegee" data-active="false">
+          <div class="tool-head"><span class="tool-emoji">🧹</span><span class="tool-key">3</span></div>
+          <div class="tool-name">平推铲</div>
+          <div class="tool-desc">宽幅推刮 · 铲走泥浆</div>
+        </button>
+
+        <button type="button" class="tool-btn" data-tool="washer" data-active="false">
+          <div class="tool-head"><span class="tool-emoji">🔫</span><span class="tool-key">4</span></div>
+          <div class="tool-name">高压枪</div>
+          <div class="tool-desc">强力水刀 · 秒杀顽渍</div>
+        </button>
+
+        <button type="button" class="tool-btn" data-tool="vacuum" data-active="false">
+          <div class="tool-head"><span class="tool-emoji">💨</span><span class="tool-key">5</span></div>
+          <div class="tool-name">吸水机</div>
+          <div class="tool-desc">透明吸头 · 抽干蓬松</div>
+        </button>
+      </div>
+    </section>
+
+    <div class="footer-tip">📱 手机单指按住滑动即可清洗（横屏体验更佳） · 💻 电脑可用数字键 1-5 切换工具</div>
+  </div>
+
+<script>
+(() => {
+  // =========================================================================
+  // THEME INIT (AUTO SYSTEM + MANUAL TOGGLE)
+  // =========================================================================
+  const rootEl = document.documentElement;
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  let currentTheme = prefersDark && prefersDark.matches ? 'dark' : 'light';
+
+  function applyTheme(theme) {
+    currentTheme = theme;
+    rootEl.setAttribute('data-theme', theme);
+    document.getElementById('theme-icon').textContent = theme === 'dark' ? '☀️' : '🌙';
+  }
+  applyTheme(currentTheme);
+
+  // =========================================================================
+  // CONSTANTS & STAGE GEOMETRY
+  // =========================================================================
+  const STAGE_W = 900;
+  const STAGE_H = 560;
+  const RUG_X = 110;
+  const RUG_Y = 66;
+  const RUG_W = 680;
+  const RUG_H = 428;
+
+  const canvas = document.getElementById('stage-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function makeCanvas(w, h) {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    return [c, c.getContext('2d', { willReadFrequently: true })];
+  }
+
+  const [floorCanvas, floorCtx] = makeCanvas(STAGE_W, STAGE_H);
+  const [runoffCanvas, runoffCtx] = makeCanvas(STAGE_W, STAGE_H);
+  const [cleanRugCanvas, cleanRugCtx] = makeCanvas(RUG_W, RUG_H);
+  const [beforeSnapCanvas, beforeSnapCtx] = makeCanvas(RUG_W, RUG_H);
+  const [grimeCanvas, grimeCtx] = makeCanvas(RUG_W, RUG_H);
+  const [mudCanvas, mudCtx] = makeCanvas(RUG_W, RUG_H);
+  const [foamCanvas, foamCtx] = makeCanvas(RUG_W, RUG_H);
+  const [wetCanvas, wetCtx] = makeCanvas(RUG_W, RUG_H);
+  const [compCanvas, compCtx] = makeCanvas(RUG_W, RUG_H);
+  const [scanCanvas, scanCtx] = makeCanvas(RUG_W, RUG_H);
+
+  // =========================================================================
+  // GAME STATE
+  // =========================================================================
+  const state = {
+    tool: 'hose',
+    rugIndex: 0,
+    pointerDown: false,
+    pointerInside: false,
+    isTouch: false,
+    px: STAGE_W * 0.5,
+    py: STAGE_H * 0.5,
+    prevX: STAGE_W * 0.5,
+    prevY: STAGE_H * 0.5,
+    speed: 0,
+    bladeAngle: -Math.PI / 2,
+    sludgeLoad: 0,
+    foamLoad: 0,
+    suctionWetness: 0,
+    scanPulse: 0,
+    comparing: false,
+    soundEnabled: true,
+    won: false,
+    rugsCleanedCount: 0,
+    startTime: Date.now(),
+    initialDirtMass: 1,
+    metrics: { dirtClean: 0, foamCover: 0, wetCover: 0, dryPct: 100, total: 0 },
+    particles: [],
+    sparkles: [],
+    lastMetricCheck: 0,
+    frame: 0,
+    tipTimeout: null,
+    suggestedTool: 'hose'
+  };
+
+  // =========================================================================
+  // PROCEDURAL WEB AUDIO ASMR ENGINE (WITH IOS SAFARI UNLOCK)
+  // =========================================================================
+  class SoundEngine {
+    constructor() {
+      this.ctx = null;
+      this.noiseBuf = null;
+      this.activeNodes = null;
+      this.activeTool = null;
+      this.masterGain = null;
+      this.unlocked = false;
+    }
+
+    init() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!this.ctx) {
+        this.ctx = new AC();
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = state.soundEnabled ? 0.42 : 0;
+        this.masterGain.connect(this.ctx.destination);
+
+        const sr = this.ctx.sampleRate;
+        const len = sr * 2;
+        this.noiseBuf = this.ctx.createBuffer(1, len, sr);
+        const data = this.noiseBuf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.05;
+          b6 = white * 0.115926;
+        }
+      }
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      if (!this.unlocked && this.ctx) {
+        try {
+          const s = this.ctx.createBufferSource();
+          s.buffer = this.ctx.createBuffer(1, 1, 22050);
+          s.connect(this.ctx.destination);
+          s.start(0);
+          this.unlocked = true;
+        } catch (_) {}
+      }
+    }
+
+    setEnabled(enabled) {
+      if (!this.masterGain || !this.ctx) return;
+      this.masterGain.gain.setTargetAtTime(enabled ? 0.42 : 0, this.ctx.currentTime, 0.05);
+    }
+
+    startTool(tool) {
+      if (!state.soundEnabled) return;
+      this.init();
+      if (!this.ctx) return;
+      if (this.activeTool === tool && this.activeNodes) return;
+      this.stopTool();
+
+      const now = this.ctx.currentTime;
+      const noise = this.ctx.createBufferSource();
+      noise.buffer = this.noiseBuf;
+      noise.loop = true;
+
+      const filter = this.ctx.createBiquadFilter();
+      const filter2 = this.ctx.createBiquadFilter();
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+
+      let osc = null;
+      let oscGain = null;
+
+      if (tool === 'hose') {
+        filter.type = 'bandpass';
+        filter.frequency.value = 680;
+        filter.Q.value = 0.7;
+        filter2.type = 'lowpass';
+        filter2.frequency.value = 2200;
+        gain.gain.linearRampToValueAtTime(0.55, now + 0.08);
+      } else if (tool === 'foam') {
+        filter.type = 'highpass';
+        filter.frequency.value = 1800;
+        filter2.type = 'bandpass';
+        filter2.frequency.value = 3400;
+        filter2.Q.value = 1.2;
+        gain.gain.linearRampToValueAtTime(0.32, now + 0.06);
+      } else if (tool === 'squeegee') {
+        filter.type = 'bandpass';
+        filter.frequency.value = 520;
+        filter.Q.value = 1.8;
+        filter2.type = 'lowpass';
+        filter2.frequency.value = 1600;
+        gain.gain.linearRampToValueAtTime(0.08, now + 0.05);
+      } else if (tool === 'washer') {
+        filter.type = 'bandpass';
+        filter.frequency.value = 2400;
+        filter.Q.value = 0.6;
+        filter2.type = 'highshelf';
+        filter2.frequency.value = 3500;
+        filter2.gain.value = 6;
+        gain.gain.linearRampToValueAtTime(0.52, now + 0.04);
+
+        osc = this.ctx.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.value = 92;
+        oscGain = this.ctx.createGain();
+        oscGain.gain.value = 0.035;
+        osc.connect(oscGain);
+        oscGain.connect(this.masterGain);
+        osc.start(now);
+      } else if (tool === 'vacuum') {
+        filter.type = 'bandpass';
+        filter.frequency.value = 950;
+        filter.Q.value = 1.1;
+        filter2.type = 'lowpass';
+        filter2.frequency.value = 2100;
+        gain.gain.linearRampToValueAtTime(0.38, now + 0.1);
+
+        osc = this.ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.value = 165;
+        oscGain = this.ctx.createGain();
+        oscGain.gain.value = 0.06;
+        osc.connect(oscGain);
+        oscGain.connect(this.masterGain);
+        osc.start(now);
+      }
+
+      noise.connect(filter);
+      filter.connect(filter2);
+      filter2.connect(gain);
+      gain.connect(this.masterGain);
+      noise.start(now);
+
+      this.activeTool = tool;
+      this.activeNodes = { noise, filter, filter2, gain, osc, oscGain };
+    }
+
+    modulate(tool, speed, intensity) {
+      if (!this.activeNodes || !this.ctx || !state.soundEnabled) return;
+      const now = this.ctx.currentTime;
+      const { filter, gain, osc } = this.activeNodes;
+      const spd = Math.min(1, speed / 26);
+
+      if (tool === 'squeegee') {
+        const targetGain = spd > 0.04 ? (0.14 + spd * 0.45 + intensity * 0.2) : 0.01;
+        gain.gain.setTargetAtTime(targetGain, now, 0.04);
+        filter.frequency.setTargetAtTime(340 + spd * 540 + intensity * 220, now, 0.05);
+      } else if (tool === 'hose') {
+        filter.frequency.setTargetAtTime(620 + Math.sin(now * 9) * 90 + spd * 240, now, 0.06);
+      } else if (tool === 'foam') {
+        filter.frequency.setTargetAtTime(1600 + spd * 700, now, 0.05);
+        if (Math.random() < 0.18) this.playBubblePop();
+      } else if (tool === 'washer') {
+        filter.frequency.setTargetAtTime(2200 + spd * 500 + Math.random() * 160, now, 0.03);
+      } else if (tool === 'vacuum') {
+        const wetBoost = Math.min(1, state.suctionWetness);
+        filter.frequency.setTargetAtTime(750 + wetBoost * 900 + Math.sin(now * 18) * 140 * wetBoost, now, 0.05);
+        if (osc) osc.frequency.setTargetAtTime(155 + wetBoost * 45 + spd * 15, now, 0.06);
+      }
+    }
+
+    playBubblePop() {
+      if (!this.ctx || !state.soundEnabled) return;
+      const now = this.ctx.currentTime;
+      const o = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      const base = 420 + Math.random() * 680;
+      o.type = 'sine';
+      o.frequency.setValueAtTime(base, now);
+      o.frequency.exponentialRampToValueAtTime(base * 1.9, now + 0.045);
+      g.gain.setValueAtTime(0.035, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      o.connect(g);
+      g.connect(this.masterGain);
+      o.start(now);
+      o.stop(now + 0.055);
+    }
+
+    playClick() {
+      if (!state.soundEnabled) return;
+      this.init();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const o = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(520, now);
+      o.frequency.exponentialRampToValueAtTime(760, now + 0.05);
+      g.gain.setValueAtTime(0.08, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      o.connect(g);
+      g.connect(this.masterGain);
+      o.start(now);
+      o.stop(now + 0.065);
+    }
+
+    playWinChime() {
+      if (!state.soundEnabled) return;
+      this.init();
+      if (!this.ctx) return;
+      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+      notes.forEach((freq, idx) => {
+        const now = this.ctx.currentTime + idx * 0.085;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.14, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+        o.connect(g);
+        g.connect(this.masterGain);
+        o.start(now);
+        o.stop(now + 0.58);
+      });
+    }
+
+    stopTool() {
+      if (!this.activeNodes || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const { noise, gain, osc, oscGain } = this.activeNodes;
+      try {
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setTargetAtTime(0.0001, now, 0.03);
+        noise.stop(now + 0.12);
+        if (osc && oscGain) {
+          oscGain.gain.setTargetAtTime(0.0001, now, 0.03);
+          osc.stop(now + 0.12);
+        }
+      } catch (_) {}
+      this.activeNodes = null;
+      this.activeTool = null;
+    }
+  }
+
+  const audio = new SoundEngine();
+
+  // =========================================================================
+  // POLYFILL FOR roundRect ON OLDER MOBILE SAFARI
+  // =========================================================================
+  if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+    CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+      const radius = typeof r === 'number' ? Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2) : 0;
+      this.moveTo(x + radius, y);
+      this.arcTo(x + w, y, x + w, y + h, radius);
+      this.arcTo(x + w, y + h, x, y + h, radius);
+      this.arcTo(x, y + h, x, y, radius);
+      this.arcTo(x, y, x + w, y, radius);
+      this.closePath();
+      return this;
+    };
+  }
+
+  // =========================================================================
+  // THEME-AWARE WASH BAY FLOOR RENDERER
+  // =========================================================================
+  function renderWashBayFloor() {
+    const light = currentTheme === 'light';
+    floorCtx.clearRect(0, 0, STAGE_W, STAGE_H);
+
+    const bgGrad = floorCtx.createLinearGradient(0, 0, STAGE_W, STAGE_H);
+    if (light) {
+      bgGrad.addColorStop(0, '#dde3ea');
+      bgGrad.addColorStop(0.5, '#d2d9e2');
+      bgGrad.addColorStop(1, '#c5ced9');
+    } else {
+      bgGrad.addColorStop(0, '#2a3038');
+      bgGrad.addColorStop(0.5, '#232830');
+      bgGrad.addColorStop(1, '#1b2028');
+    }
+    floorCtx.fillStyle = bgGrad;
+    floorCtx.fillRect(0, 0, STAGE_W, STAGE_H);
+
+    floorCtx.strokeStyle = light ? 'rgba(90,105,125,0.16)' : 'rgba(255,255,255,0.05)';
+    floorCtx.lineWidth = 1.5;
+    const tile = 75;
+    for (let x = tile; x < STAGE_W; x += tile) {
+      floorCtx.beginPath();
+      floorCtx.moveTo(x, 0);
+      floorCtx.lineTo(x, STAGE_H);
+      floorCtx.stroke();
+    }
+    for (let y = tile; y < STAGE_H; y += tile) {
+      floorCtx.beginPath();
+      floorCtx.moveTo(0, y);
+      floorCtx.lineTo(STAGE_W, y);
+      floorCtx.stroke();
+    }
+
+    for (let i = 0; i < 1800; i++) {
+      const gx = (i * 397) % STAGE_W;
+      const gy = (i * 613) % STAGE_H;
+      floorCtx.fillStyle = (i % 2 === 0)
+        ? (light ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.03)')
+        : (light ? 'rgba(40,55,70,0.07)' : 'rgba(0,0,0,0.12)');
+      floorCtx.fillRect(gx, gy, 2, 2);
+    }
+
+    function drawDrain(x, y, w, h) {
+      floorCtx.fillStyle = light ? '#8d99a8' : '#14181e';
+      floorCtx.beginPath();
+      floorCtx.roundRect(x, y, w, h, 5);
+      floorCtx.fill();
+
+      floorCtx.strokeStyle = light ? '#647080' : '#3a424d';
+      floorCtx.lineWidth = 1.5;
+      floorCtx.stroke();
+
+      floorCtx.fillStyle = light ? '#55606e' : '#090b0f';
+      const slots = Math.floor((w - 14) / 14);
+      for (let i = 0; i < slots; i++) {
+        floorCtx.beginPath();
+        floorCtx.roundRect(x + 9 + i * 14, y + 4, 7, h - 8, 2);
+        floorCtx.fill();
+      }
+    }
+    drawDrain(210, 16, 480, 22);
+    drawDrain(210, STAGE_H - 38, 480, 22);
+
+    floorCtx.save();
+    floorCtx.shadowColor = light ? 'rgba(20,30,45,0.28)' : 'rgba(0,0,0,0.55)';
+    floorCtx.shadowBlur = 22;
+    floorCtx.shadowOffsetY = 8;
+    floorCtx.fillStyle = light ? 'rgba(30,40,55,0.15)' : 'rgba(0,0,0,0.35)';
+    floorCtx.beginPath();
+    floorCtx.roundRect(RUG_X + 8, RUG_Y + 4, RUG_W - 16, RUG_H - 8, 12);
+    floorCtx.fill();
+    floorCtx.restore();
+  }
+
+  // =========================================================================
+  // PROCEDURAL GORGEOUS RUG DESIGNS (4 STYLES)
+  // =========================================================================
+  function addWovenFiberTexture(c, padL, padR) {
+    c.save();
+    for (let y = 8; y < RUG_H - 8; y += 3) {
+      c.fillStyle = (y % 6 === 0) ? 'rgba(255,255,255,0.045)' : 'rgba(0,0,0,0.045)';
+      c.fillRect(padL, y, RUG_W - padL - padR, 1);
+    }
+    for (let i = 0; i < 4200; i++) {
+      const x = padL + ((i * 997) % (RUG_W - padL - padR - 4));
+      const y = 8 + ((i * 521) % (RUG_H - 16));
+      c.fillStyle = (i % 3 === 0) ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)';
+      c.fillRect(x, y, 3, 1.5);
+    }
+    c.strokeStyle = 'rgba(255,255,255,0.18)';
+    c.lineWidth = 2;
+    c.strokeRect(padL + 2, 10, RUG_W - padL - padR - 4, RUG_H - 20);
+    c.restore();
+  }
+
+  function drawTassels(c, colorMain, colorShadow) {
+    const fringeW = 24;
+    for (let y = 14; y < RUG_H - 14; y += 7) {
+      const wobble = Math.sin(y * 0.43) * 2.5;
+      c.strokeStyle = colorShadow;
+      c.lineWidth = 3;
+      c.beginPath();
+      c.moveTo(fringeW + 2, y + 1);
+      c.quadraticCurveTo(fringeW * 0.5, y + wobble + 1, 3, y + wobble * 1.2 + 1);
+      c.stroke();
+
+      c.strokeStyle = colorMain;
+      c.lineWidth = 2.2;
+      c.beginPath();
+      c.moveTo(fringeW + 2, y);
+      c.quadraticCurveTo(fringeW * 0.5, y + wobble, 3, y + wobble * 1.2);
+      c.stroke();
+
+      c.strokeStyle = colorShadow;
+      c.lineWidth = 3;
+      c.beginPath();
+      c.moveTo(RUG_W - fringeW - 2, y + 1);
+      c.quadraticCurveTo(RUG_W - fringeW * 0.5, y - wobble + 1, RUG_W - 3, y - wobble * 1.2 + 1);
+      c.stroke();
+
+      c.strokeStyle = colorMain;
+      c.lineWidth = 2.2;
+      c.beginPath();
+      c.moveTo(RUG_W - fringeW - 2, y);
+      c.quadraticCurveTo(RUG_W - fringeW * 0.5, y - wobble, RUG_W - 3, y - wobble * 1.2);
+      c.stroke();
+    }
+  }
+
+  function renderCleanRug(styleIdx) {
+    const c = cleanRugCtx;
+    c.clearRect(0, 0, RUG_W, RUG_H);
+
+    if (styleIdx === 0) {
+      drawTassels(c, '#f3e8d2', '#c8b798');
+      const pad = 24, rw = RUG_W - pad * 2, rh = RUG_H - 16;
+      c.save();
+      c.beginPath();
+      c.roundRect(pad, 8, rw, rh, 8);
+      c.clip();
+
+      const g = c.createRadialGradient(RUG_W / 2, RUG_H / 2, 40, RUG_W / 2, RUG_H / 2, 380);
+      g.addColorStop(0, '#b92d34');
+      g.addColorStop(1, '#8c1d24');
+      c.fillStyle = g;
+      c.fillRect(pad, 8, rw, rh);
+
+      c.strokeStyle = '#1b2b4b';
+      c.lineWidth = 34;
+      c.strokeRect(pad + 22, 30, rw - 44, rh - 44);
+
+      c.strokeStyle = '#e5b85c';
+      c.lineWidth = 3;
+      c.strokeRect(pad + 7, 15, rw - 14, rh - 14);
+      c.strokeRect(pad + 38, 46, rw - 76, rh - 76);
+
+      c.fillStyle = '#f2dec0';
+      for (let x = pad + 26; x < RUG_W - pad - 20; x += 28) {
+        c.beginPath(); c.moveTo(x, 22); c.lineTo(x + 7, 30); c.lineTo(x, 38); c.lineTo(x - 7, 30); c.closePath(); c.fill();
+        c.beginPath(); c.moveTo(x, RUG_H - 22); c.lineTo(x + 7, RUG_H - 30); c.lineTo(x, RUG_H - 38); c.lineTo(x - 7, RUG_H - 30); c.closePath(); c.fill();
+      }
+      for (let y = 52; y < RUG_H - 46; y += 28) {
+        c.beginPath(); c.moveTo(pad + 14, y); c.lineTo(pad + 22, y + 7); c.lineTo(pad + 30, y); c.lineTo(pad + 22, y - 7); c.closePath(); c.fill();
+        c.beginPath(); c.moveTo(RUG_W - pad - 14, y); c.lineTo(RUG_W - pad - 22, y + 7); c.lineTo(RUG_W - pad - 30, y); c.lineTo(RUG_W - pad - 22, y - 7); c.closePath(); c.fill();
+      }
+
+      [[pad + 42, 50], [RUG_W - pad - 42, 50], [pad + 42, RUG_H - 50], [RUG_W - pad - 42, RUG_H - 50]].forEach(([cx, cy]) => {
+        c.fillStyle = '#1b2b4b';
+        c.beginPath(); c.arc(cx, cy, 42, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#e5b85c'; c.lineWidth = 3; c.stroke();
+      });
+
+      const cx = RUG_W / 2, cy = RUG_H / 2;
+      c.fillStyle = '#1b2b4b';
+      c.beginPath();
+      c.moveTo(cx, cy - 110);
+      c.quadraticCurveTo(cx + 68, cy - 52, cx + 155, cy);
+      c.quadraticCurveTo(cx + 68, cy + 52, cx, cy + 110);
+      c.quadraticCurveTo(cx - 68, cy + 52, cx - 155, cy);
+      c.quadraticCurveTo(cx - 68, cy - 52, cx, cy - 110);
+      c.closePath();
+      c.fill();
+      c.strokeStyle = '#f2dec0'; c.lineWidth = 4; c.stroke();
+
+      c.fillStyle = '#d49a3a';
+      c.beginPath(); c.moveTo(cx, cy - 68); c.lineTo(cx + 96, cy); c.lineTo(cx, cy + 68); c.lineTo(cx - 96, cy); c.closePath(); c.fill();
+      c.fillStyle = '#a8232c';
+      c.beginPath(); c.moveTo(cx, cy - 38); c.lineTo(cx + 54, cy); c.lineTo(cx, cy + 38); c.lineTo(cx - 54, cy); c.closePath(); c.fill();
+      c.fillStyle = '#f7ebd4';
+      c.beginPath(); c.arc(cx, cy, 14, 0, Math.PI * 2); c.fill();
+
+      [[cx - 195, cy], [cx + 195, cy], [cx - 125, cy - 82], [cx + 125, cy - 82], [cx - 125, cy + 82], [cx + 125, cy + 82]].forEach(([px, py]) => {
+        c.fillStyle = '#e5b85c';
+        for (let a = 0; a < 8; a++) {
+          const ang = (a * Math.PI) / 4;
+          c.beginPath();
+          c.ellipse(px + Math.cos(ang) * 12, py + Math.sin(ang) * 12, 7, 3.5, ang, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.fillStyle = '#24406e';
+        c.beginPath(); c.arc(px, py, 6, 0, Math.PI * 2); c.fill();
+      });
+
+      addWovenFiberTexture(c, pad, pad);
+      c.restore();
+
+    } else if (styleIdx === 1) {
+      const pad = 12, rw = RUG_W - pad * 2, rh = RUG_H - pad * 2;
+      c.save();
+      c.beginPath();
+      c.roundRect(pad, pad, rw, rh, 26);
+      c.clip();
+
+      const cols = 8, rows = 5, cw = rw / cols, ch = rh / rows;
+      for (let r = 0; r < rows; r++) {
+        for (let col = 0; col < cols; col++) {
+          const even = (r + col) % 2 === 0;
+          c.fillStyle = even ? '#f8f2e4' : '#7ea88f';
+          c.fillRect(pad + col * cw, pad + r * ch, cw + 1, ch + 1);
+          c.strokeStyle = even ? 'rgba(180,165,140,0.22)' : 'rgba(50,90,68,0.18)';
+          c.lineWidth = 2;
+          c.strokeRect(pad + col * cw + 3, pad + r * ch + 3, cw - 6, ch - 6);
+        }
+      }
+      c.strokeStyle = '#e2b75c';
+      c.lineWidth = 10;
+      c.beginPath();
+      c.roundRect(pad + 5, pad + 5, rw - 10, rh - 10, 22);
+      c.stroke();
+
+      addWovenFiberTexture(c, pad, pad);
+      c.restore();
+
+    } else if (styleIdx === 2) {
+      drawTassels(c, '#f6e7d8', '#ccb49d');
+      const pad = 24, rw = RUG_W - pad * 2, rh = RUG_H - 16;
+      c.save();
+      c.beginPath();
+      c.roundRect(pad, 8, rw, rh, 14);
+      c.clip();
+
+      c.fillStyle = '#f6ebd9';
+      c.fillRect(pad, 8, rw, rh);
+
+      const sunGrad = c.createRadialGradient(RUG_W * 0.56, RUG_H * 0.36, 10, RUG_W * 0.56, RUG_H * 0.36, 120);
+      sunGrad.addColorStop(0, '#ffcf5c');
+      sunGrad.addColorStop(1, '#f08a4b');
+      c.fillStyle = sunGrad;
+      c.beginPath(); c.arc(RUG_W * 0.56, RUG_H * 0.36, 102, 0, Math.PI * 2); c.fill();
+
+      const bands = [
+        { y: 195, amp: 28, freq: 0.011, phase: 0.4, color: '#d9644a' },
+        { y: 255, amp: 32, freq: 0.012, phase: 1.8, color: '#e89d47' },
+        { y: 315, amp: 26, freq: 0.010, phase: 3.1, color: '#2b7a78' },
+        { y: 372, amp: 20, freq: 0.013, phase: 0.9, color: '#1b4965' }
+      ];
+      bands.forEach(b => {
+        c.fillStyle = b.color;
+        c.beginPath();
+        c.moveTo(pad, RUG_H);
+        for (let x = pad; x <= RUG_W - pad; x += 8) {
+          c.lineTo(x, b.y + Math.sin(x * b.freq + b.phase) * b.amp);
+        }
+        c.lineTo(RUG_W - pad, RUG_H);
+        c.closePath();
+        c.fill();
+      });
+
+      c.strokeStyle = 'rgba(255,255,255,0.4)';
+      c.setLineDash([8, 6]);
+      c.lineWidth = 3;
+      c.strokeRect(pad + 12, 20, rw - 24, rh - 24);
+      c.setLineDash([]);
+
+      addWovenFiberTexture(c, pad, pad);
+      c.restore();
+
+    } else {
+      const pad = 12, rw = RUG_W - pad * 2, rh = RUG_H - pad * 2;
+      c.save();
+      c.beginPath();
+      c.roundRect(pad, pad, rw, rh, 28);
+      c.clip();
+
+      const sky = c.createLinearGradient(0, pad, RUG_W, RUG_H);
+      sky.addColorStop(0, '#363b74');
+      sky.addColorStop(0.5, '#4b4e8f');
+      sky.addColorStop(1, '#2b2d5c');
+      c.fillStyle = sky;
+      c.fillRect(pad, pad, rw, rh);
+
+      c.strokeStyle = '#c5b8f2';
+      c.lineWidth = 12;
+      c.beginPath(); c.roundRect(pad + 6, pad + 6, rw - 12, rh - 12, 22); c.stroke();
+
+      c.fillStyle = '#ffe588';
+      c.beginPath(); c.arc(145, 118, 42, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#3c407c';
+      c.beginPath(); c.arc(163, 108, 36, 0, Math.PI * 2); c.fill();
+
+      [[260,85,11],[540,95,13],[595,160,9],[110,270,10],[560,310,12],[210,340,8],[470,68,8],[125,355,9],[520,215,7]].forEach(([sx, sy, sr]) => {
+        c.fillStyle = '#fff1b5';
+        c.beginPath();
+        c.moveTo(sx, sy - sr);
+        c.quadraticCurveTo(sx, sy, sx + sr, sy);
+        c.quadraticCurveTo(sx, sy, sx, sy + sr);
+        c.quadraticCurveTo(sx, sy, sx - sr, sy);
+        c.quadraticCurveTo(sx, sy, sx, sy - sr);
+        c.fill();
+      });
+
+      c.fillStyle = '#f2eefc';
+      [[270,295,55],[345,288,68],[425,295,55],[310,318,52],[385,318,52]].forEach(([x,y,r]) => {
+        c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+      });
+
+      const cx = 348, cy = 232;
+      c.fillStyle = '#ffd8a8';
+      c.beginPath(); c.ellipse(cx + 12, cy + 28, 92, 58, 0, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#e59a54'; c.lineWidth = 7; c.lineCap = 'round';
+      for (let i = 0; i < 3; i++) {
+        c.beginPath(); c.arc(cx + 28 + i * 24, cy + 25, 22, -Math.PI * 0.72, -Math.PI * 0.25); c.stroke();
+      }
+      c.strokeStyle = '#ffd8a8'; c.lineWidth = 22;
+      c.beginPath(); c.arc(cx + 68, cy + 52, 42, -Math.PI * 0.1, Math.PI * 0.65); c.stroke();
+      c.fillStyle = '#ffe2be';
+      c.beginPath(); c.arc(cx - 52, cy + 12, 52, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.moveTo(cx - 96, cy - 12); c.lineTo(cx - 88, cy - 56); c.lineTo(cx - 56, cy - 32); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(cx - 48, cy - 32); c.lineTo(cx - 18, cy - 56); c.lineTo(cx - 8, cy - 12); c.closePath(); c.fill();
+      c.fillStyle = '#f7a8b8';
+      c.beginPath(); c.moveTo(cx - 88, cy - 16); c.lineTo(cx - 83, cy - 44); c.lineTo(cx - 63, cy - 29); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(cx - 42, cy - 29); c.lineTo(cx - 23, cy - 44); c.lineTo(cx - 17, cy - 16); c.closePath(); c.fill();
+      c.strokeStyle = '#5a3d2b'; c.lineWidth = 3.5;
+      c.beginPath(); c.arc(cx - 70, cy + 10, 9, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+      c.beginPath(); c.arc(cx - 34, cy + 10, 9, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+      c.fillStyle = 'rgba(247,140,160,0.45)';
+      c.beginPath(); c.ellipse(cx - 82, cy + 20, 9, 5, 0, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.ellipse(cx - 22, cy + 20, 9, 5, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#ee7b95';
+      c.beginPath(); c.arc(cx - 52, cy + 18, 4, 0, Math.PI * 2); c.fill();
+
+      addWovenFiberTexture(c, pad, pad);
+      c.restore();
+    }
+  }
+
+  // =========================================================================
+  // MULTI-LAYER DIRT & GRIME GENERATOR
+  // =========================================================================
+  function maskToRugShape(targetCtx) {
+    targetCtx.save();
+    targetCtx.globalCompositeOperation = 'destination-in';
+    targetCtx.drawImage(cleanRugCanvas, 0, 0);
+    targetCtx.restore();
+  }
+
+  function generateDirtyRug(styleIdx) {
+    renderCleanRug(styleIdx);
+
+    grimeCtx.clearRect(0, 0, RUG_W, RUG_H);
+    mudCtx.clearRect(0, 0, RUG_W, RUG_H);
+    foamCtx.clearRect(0, 0, RUG_W, RUG_H);
+    wetCtx.clearRect(0, 0, RUG_W, RUG_H);
+    runoffCtx.clearRect(0, 0, STAGE_W, STAGE_H);
+
+    grimeCtx.fillStyle = 'rgba(84, 62, 38, 0.72)';
+    grimeCtx.fillRect(0, 0, RUG_W, RUG_H);
+    for (let i = 0; i < 42; i++) {
+      const x = Math.random() * RUG_W;
+      const y = Math.random() * RUG_H;
+      const r = 45 + Math.random() * 95;
+      const g = grimeCtx.createRadialGradient(x, y, 5, x, y, r);
+      const dark = Math.random() > 0.45;
+      g.addColorStop(0, dark ? 'rgba(56, 38, 22, 0.62)' : 'rgba(104, 82, 46, 0.45)');
+      g.addColorStop(1, 'rgba(56, 38, 22, 0)');
+      grimeCtx.fillStyle = g;
+      grimeCtx.beginPath(); grimeCtx.arc(x, y, r, 0, Math.PI * 2); grimeCtx.fill();
+    }
+    maskToRugShape(grimeCtx);
+
+    mudCtx.fillStyle = 'rgba(72, 53, 36, 0.68)';
+    mudCtx.fillRect(0, 0, RUG_W, RUG_H);
+    for (let i = 0; i < 65; i++) {
+      const x = 20 + Math.random() * (RUG_W - 40);
+      const y = 16 + Math.random() * (RUG_H - 32);
+      const rx = 32 + Math.random() * 88;
+      const ry = 24 + Math.random() * 68;
+      const ang = Math.random() * Math.PI;
+      const g = mudCtx.createRadialGradient(x, y, 4, x, y, Math.max(rx, ry));
+      const tones = [
+        ['rgba(68, 47, 29, 0.92)', 'rgba(68, 47, 29, 0)'],
+        ['rgba(90, 68, 44, 0.88)', 'rgba(90, 68, 44, 0)'],
+        ['rgba(54, 41, 28, 0.94)', 'rgba(54, 41, 28, 0)'],
+        ['rgba(76, 67, 45, 0.82)', 'rgba(76, 67, 45, 0)']
+      ];
+      const [c0, c1] = tones[i % tones.length];
+      g.addColorStop(0, c0); g.addColorStop(0.65, c0); g.addColorStop(1, c1);
+      mudCtx.save();
+      mudCtx.translate(x, y); mudCtx.rotate(ang); mudCtx.scale(1, ry / rx); mudCtx.translate(-x, -y);
+      mudCtx.fillStyle = g;
+      mudCtx.beginPath(); mudCtx.arc(x, y, rx, 0, Math.PI * 2); mudCtx.fill();
+      mudCtx.restore();
+    }
+
+    for (let i = 0; i < 420; i++) {
+      const x = Math.random() * RUG_W;
+      const y = Math.random() * RUG_H;
+      const r = 1.5 + Math.random() * 6;
+      mudCtx.fillStyle = i % 3 === 0 ? 'rgba(46, 32, 18, 0.85)' : (i % 3 === 1 ? 'rgba(116, 92, 62, 0.72)' : 'rgba(66, 74, 44, 0.65)');
+      mudCtx.beginPath();
+      mudCtx.ellipse(x, y, r, r * (0.55 + Math.random() * 0.7), Math.random() * Math.PI, 0, Math.PI * 2);
+      mudCtx.fill();
+    }
+
+    for (let k = 0; k < 5; k++) {
+      const bx = 90 + Math.random() * (RUG_W - 180);
+      const by = 60 + Math.random() * (RUG_H - 120);
+      mudCtx.save();
+      mudCtx.translate(bx, by);
+      mudCtx.rotate((Math.random() - 0.5) * 1.4);
+      mudCtx.fillStyle = 'rgba(42, 28, 16, 0.88)';
+      mudCtx.beginPath(); mudCtx.ellipse(0, 0, 14, 11, 0, 0, Math.PI * 2); mudCtx.fill();
+      [[-14, -14], [-4, -19], [7, -18], [16, -12]].forEach(([tx, ty]) => {
+        mudCtx.beginPath(); mudCtx.ellipse(tx, ty, 5, 6.5, 0, 0, Math.PI * 2); mudCtx.fill();
+      });
+      mudCtx.restore();
+    }
+    maskToRugShape(mudCtx);
+
+    beforeSnapCtx.clearRect(0, 0, RUG_W, RUG_H);
+    beforeSnapCtx.drawImage(cleanRugCanvas, 0, 0);
+    beforeSnapCtx.drawImage(grimeCanvas, 0, 0);
+    beforeSnapCtx.drawImage(mudCanvas, 0, 0);
+
+    state.initialDirtMass = measureDirtMass();
+    state.won = false;
+    state.startTime = Date.now();
+    state.particles.length = 0;
+    state.sparkles.length = 0;
+    state.sludgeLoad = 0;
+    state.foamLoad = 0;
+    document.getElementById('win-modal').classList.remove('show');
+    updateMetrics(true);
+  }
+
+  // =========================================================================
+  // METRICS & COMPLETION
+  // =========================================================================
+  function measureDirtMass() {
+    const mudData = mudCtx.getImageData(0, 0, RUG_W, RUG_H).data;
+    const grimeData = grimeCtx.getImageData(0, 0, RUG_W, RUG_H).data;
+    let total = 0;
+    for (let y = 0; y < RUG_H; y += 6) {
+      for (let x = 0; x < RUG_W; x += 6) {
+        const idx = (y * RUG_W + x) * 4 + 3;
+        total += mudData[idx] * 1.15 + grimeData[idx] * 0.85;
+      }
+    }
+    return Math.max(1, total);
+  }
+
+  function updateMetrics(force = false) {
+    const now = performance.now();
+    if (!force && now - state.lastMetricCheck < 180) return;
+    state.lastMetricCheck = now;
+
+    const cleanData = cleanRugCtx.getImageData(0, 0, RUG_W, RUG_H).data;
+    const mudData = mudCtx.getImageData(0, 0, RUG_W, RUG_H).data;
+    const grimeData = grimeCtx.getImageData(0, 0, RUG_W, RUG_H).data;
+    const foamData = foamCtx.getImageData(0, 0, RUG_W, RUG_H).data;
+    const wetData = wetCtx.getImageData(0, 0, RUG_W, RUG_H).data;
+
+    let dirtMass = 0, foamSum = 0, wetSum = 0, rugPixels = 0;
+    for (let y = 0; y < RUG_H; y += 6) {
+      for (let x = 0; x < RUG_W; x += 6) {
+        const idx = (y * RUG_W + x) * 4 + 3;
+        if (cleanData[idx] > 40) {
+          rugPixels++;
+          dirtMass += mudData[idx] * 1.15 + grimeData[idx] * 0.85;
+          foamSum += foamData[idx];
+          wetSum += wetData[idx];
+        }
+      }
+    }
+
+    const maxPossible = Math.max(1, rugPixels * 255);
+    const rawDirtClean = Math.max(0, Math.min(100, (1 - dirtMass / state.initialDirtMass) * 100));
+    const foamPct = Math.min(100, (foamSum / (maxPossible * 0.65)) * 100);
+    const wetPct = Math.min(100, (wetSum / (maxPossible * 0.58)) * 100);
+    const dryPct = Math.max(0, Math.min(100, 100 - wetPct));
+
+    const dirtClean = rawDirtClean >= 96.5 ? 100 : rawDirtClean;
+    const effectiveFoam = foamPct <= 2.2 ? 0 : foamPct;
+    const effectiveDry = (dirtClean >= 97 && effectiveFoam === 0 && dryPct >= 93) ? 100 : dryPct;
+
+    let total = dirtClean * Math.max(0.35, 1 - effectiveFoam / 150) * (0.82 + 0.18 * (effectiveDry / 100));
+    if (dirtClean === 100 && effectiveFoam === 0 && effectiveDry === 100) total = 100;
+
+    state.metrics = {
+      dirtClean: Math.round(dirtClean),
+      foamCover: Math.round(effectiveFoam),
+      wetCover: Math.round(100 - effectiveDry),
+      dryPct: Math.round(effectiveDry),
+      total: Math.round(total)
+    };
+
+    document.getElementById('pct-total').textContent = state.metrics.total + '%';
+    document.getElementById('bar-total').style.width = state.metrics.total + '%';
+    document.getElementById('pct-dirt').textContent = state.metrics.dirtClean + '%';
+    document.getElementById('bar-dirt').style.width = state.metrics.dirtClean + '%';
+    document.getElementById('pct-foam').textContent = state.metrics.foamCover + '%';
+    document.getElementById('bar-foam').style.width = state.metrics.foamCover + '%';
+    document.getElementById('pct-dry').textContent = state.metrics.dryPct + '%';
+    document.getElementById('bar-dry').style.width = state.metrics.dryPct + '%';
+
+    const hintEl = document.getElementById('status-hint');
+    let nextSuggested = state.suggestedTool;
+    if (state.metrics.total === 100) {
+      hintEl.textContent = '✨ 100% 完美焕新！污渍全消、泡沫冲净、绒毛蓬松干爽！';
+      nextSuggested = null;
+      if (!state.won) triggerWin();
+    } else if (state.metrics.dirtClean >= 97 && state.metrics.foamCover <= 2 && state.metrics.dryPct < 94) {
+      hintEl.textContent = '🌟 地毯已洗净！快用【吸水机】把水分抽干吧！';
+      nextSuggested = 'vacuum';
+    } else if (state.metrics.foamCover >= 24) {
+      hintEl.textContent = '🫧 泡泡超绵密！用【平推铲】刮泥或【大水管/高压枪】冲洗！';
+      nextSuggested = 'squeegee';
+    } else if (state.metrics.dirtClean < 15 && state.metrics.wetCover < 22) {
+      hintEl.textContent = '💧 先用【大水管】淋湿脏毯，再喷【泡沫剂】溶解泥垢！';
+      nextSuggested = 'hose';
+    } else if (state.metrics.dirtClean < 45 && state.metrics.foamCover < 10) {
+      hintEl.textContent = '🫧 喷满【泡沫剂】，再用【平推铲】一铲刮到底超解压！';
+      nextSuggested = 'foam';
+    } else if (state.metrics.dirtClean < 97) {
+      hintEl.textContent = '🔫 用【高压枪】冲净残留顽渍，点「透视」可定位死角！';
+      nextSuggested = 'washer';
+    }
+
+    if (nextSuggested !== state.suggestedTool) {
+      state.suggestedTool = nextSuggested;
+      updateToolPulse();
+    }
+  }
+
+  function updateToolPulse() {
+    document.querySelectorAll('.tool-btn').forEach(btn => {
+      const isHint = state.suggestedTool && btn.dataset.tool === state.suggestedTool && state.tool !== state.suggestedTool;
+      btn.classList.toggle('pulse-ring', isHint);
+    });
+  }
+
+  function triggerWin() {
+    state.won = true;
+    state.rugsCleanedCount++;
+    audio.stopTool();
+    audio.playWinChime();
+
+    mudCtx.clearRect(0, 0, RUG_W, RUG_H);
+    grimeCtx.clearRect(0, 0, RUG_W, RUG_H);
+    foamCtx.clearRect(0, 0, RUG_W, RUG_H);
+    wetCtx.clearRect(0, 0, RUG_W, RUG_H);
+
+    for (let i = 0; i < 65; i++) {
+      state.sparkles.push({
+        x: RUG_X + 30 + Math.random() * (RUG_W - 60),
+        y: RUG_Y + 25 + Math.random() * (RUG_H - 50),
+        size: 6 + Math.random() * 14,
+        life: 1,
+        decay: 0.012 + Math.random() * 0.015,
+        color: i % 2 === 0 ? '#ffe88a' : '#ffffff'
+      });
+    }
+
+    const secs = Math.max(1, Math.floor((Date.now() - state.startTime) / 1000));
+    const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+    const ss = String(secs % 60).padStart(2, '0');
+    document.getElementById('win-time').textContent = `${mm}:${ss}`;
+    document.getElementById('win-count').textContent = `${state.rugsCleanedCount} 块`;
+
+    setTimeout(() => {
+      if (state.won) document.getElementById('win-modal').classList.add('show');
+    }, 650);
+  }
+
+  // =========================================================================
+  // TOOL PHYSICS
+  // =========================================================================
+  function sampleAlpha(targetCtx, rx, ry) {
+    const x = Math.round(rx), y = Math.round(ry);
+    if (x < 0 || x >= RUG_W || y < 0 || y >= RUG_H) return 0;
+    return targetCtx.getImageData(x, y, 1, 1).data[3] / 255;
+  }
+
+  function softErase(targetCtx, rx, ry, radius, strength) {
+    targetCtx.save();
+    targetCtx.globalCompositeOperation = 'destination-out';
+    const g = targetCtx.createRadialGradient(rx, ry, radius * 0.15, rx, ry, radius);
+    g.addColorStop(0, `rgba(0,0,0,${strength})`);
+    g.addColorStop(0.65, `rgba(0,0,0,${strength * 0.6})`);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    targetCtx.fillStyle = g;
+    targetCtx.beginPath();
+    targetCtx.arc(rx, ry, radius, 0, Math.PI * 2);
+    targetCtx.fill();
+    targetCtx.restore();
+  }
+
+  function addMoisture(rx, ry, radius, strength) {
+    wetCtx.save();
+    const g = wetCtx.createRadialGradient(rx, ry, radius * 0.2, rx, ry, radius);
+    g.addColorStop(0, `rgba(18, 28, 42, ${strength})`);
+    g.addColorStop(1, 'rgba(18, 28, 42, 0)');
+    wetCtx.fillStyle = g;
+    wetCtx.beginPath();
+    wetCtx.arc(rx, ry, radius, 0, Math.PI * 2);
+    wetCtx.fill();
+    wetCtx.restore();
+  }
+
+  function addFloorRunoff(sx, sy, radius, color) {
+    runoffCtx.save();
+    const g = runoffCtx.createRadialGradient(sx, sy, 2, sx, sy, radius);
+    g.addColorStop(0, color);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    runoffCtx.fillStyle = g;
+    runoffCtx.beginPath();
+    runoffCtx.arc(sx, sy, radius, 0, Math.PI * 2);
+    runoffCtx.fill();
+    runoffCtx.restore();
+  }
+
+  function paintFoamStamp(rx, ry, dirtyFactor) {
+    foamCtx.save();
+    for (let i = 0; i < 6; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const dist = Math.random() * 34;
+      const bx = rx + Math.cos(ang) * dist;
+      const by = ry + Math.sin(ang) * dist;
+      const br = 11 + Math.random() * 18;
+
+      const r = Math.round(255 - dirtyFactor * 26);
+      const g = Math.round(255 - dirtyFactor * 36);
+      const b = Math.round(255 - dirtyFactor * 52);
+
+      const grad = foamCtx.createRadialGradient(bx - br * 0.28, by - br * 0.28, br * 0.1, bx, by, br);
+      grad.addColorStop(0, 'rgba(255, 255, 255, 0.94)');
+      grad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, 0.84)`);
+      grad.addColorStop(0.88, `rgba(${Math.max(185, r - 28)}, ${Math.max(180, g - 25)}, ${Math.max(178, b - 18)}, 0.55)`);
+      grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+
+      foamCtx.fillStyle = grad;
+      foamCtx.beginPath(); foamCtx.arc(bx, by, br, 0, Math.PI * 2); foamCtx.fill();
+
+      if (Math.random() < 0.45) {
+        foamCtx.strokeStyle = 'rgba(255,255,255,0.65)';
+        foamCtx.lineWidth = 1.2;
+        foamCtx.beginPath();
+        foamCtx.arc(bx - br * 0.2, by - br * 0.2, br * 0.34, -Math.PI * 0.9, -Math.PI * 0.2);
+        foamCtx.stroke();
+      }
+    }
+    foamCtx.restore();
+  }
+
+  function applyBladeErase(targetCtx, rx, ry, angle, width, thickness, strength) {
+    targetCtx.save();
+    targetCtx.globalCompositeOperation = 'destination-out';
+    targetCtx.translate(rx, ry);
+    targetCtx.rotate(angle);
+    targetCtx.fillStyle = `rgba(0,0,0,${strength})`;
+    targetCtx.beginPath();
+    targetCtx.roundRect(-thickness * 0.5, -width * 0.5, thickness, width, 4);
+    targetCtx.fill();
+    targetCtx.restore();
+  }
+
+  function spawnParticle(p) {
+    if (state.particles.length > 260) state.particles.shift();
+    state.particles.push(p);
+  }
+
+  function applyToolAt(sx, sy, dx, dy) {
+    const rx = sx - RUG_X;
+    const ry = sy - RUG_Y;
+    const insideRug = rx >= -48 && rx <= RUG_W + 48 && ry >= -48 && ry <= RUG_H + 48;
+    const tool = state.tool;
+
+    if (tool === 'hose') {
+      if (insideRug) {
+        const hasFoam = sampleAlpha(foamCtx, rx, ry);
+        const hasMud = sampleAlpha(mudCtx, rx, ry);
+        softErase(mudCtx, rx, ry, 44, 0.14);
+        softErase(foamCtx, rx, ry, 48, 0.48);
+        softErase(grimeCtx, rx, ry, 44, hasFoam > 0.15 ? 0.36 : 0.06);
+        addMoisture(rx, ry, 52, 0.26);
+        if (hasMud > 0.15 || hasFoam > 0.15) {
+          addFloorRunoff(sx + (Math.random() - 0.5) * 35, sy + 18 + Math.random() * 25, 36,
+            hasFoam > 0.25 ? 'rgba(235, 240, 245, 0.14)' : 'rgba(92, 68, 44, 0.18)');
+        }
+      } else {
+        addFloorRunoff(sx, sy, 32, 'rgba(130, 190, 235, 0.12)');
+      }
+      for (let i = 0; i < 3; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 1.4 + Math.random() * 3.4;
+        spawnParticle({
+          type: 'water', x: sx + (Math.random() - 0.5) * 18, y: sy + (Math.random() - 0.5) * 18,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          r: 2.5 + Math.random() * 4.5, life: 1, decay: 0.055 + Math.random() * 0.03,
+          color: 'rgba(195, 235, 255, 0.72)'
+        });
+      }
+
+    } else if (tool === 'foam') {
+      if (insideRug) {
+        const dirtyFactor = Math.min(1, sampleAlpha(mudCtx, rx, ry) * 0.8 + sampleAlpha(grimeCtx, rx, ry) * 0.7);
+        paintFoamStamp(rx, ry, dirtyFactor);
+        softErase(grimeCtx, rx, ry, 40, 0.22);
+        softErase(mudCtx, rx, ry, 36, 0.06);
+        addMoisture(rx, ry, 36, 0.06);
+      }
+      if (Math.random() < 0.7) {
+        spawnParticle({
+          type: 'bubble', x: sx + (Math.random() - 0.5) * 42, y: sy + (Math.random() - 0.5) * 34,
+          vx: (Math.random() - 0.5) * 0.9, vy: -0.6 - Math.random() * 1.1,
+          r: 3 + Math.random() * 6, life: 1, decay: 0.025 + Math.random() * 0.02,
+          color: 'rgba(255,255,255,0.85)'
+        });
+      }
+
+    } else if (tool === 'squeegee') {
+      const dist = Math.hypot(dx, dy);
+      if (dist > 0.6) {
+        const targetAng = Math.atan2(dy, dx);
+        let diff = targetAng - state.bladeAngle;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        state.bladeAngle += diff * 0.28;
+      }
+      if (insideRug) {
+        const mudHere = sampleAlpha(mudCtx, rx, ry);
+        const foamHere = sampleAlpha(foamCtx, rx, ry);
+        const wetHere = sampleAlpha(wetCtx, rx, ry);
+        const glideBoost = (wetHere > 0.15 || foamHere > 0.15) ? 1.0 : 0.72;
+        applyBladeErase(mudCtx, rx, ry, state.bladeAngle, 96, 18, 0.86 * glideBoost);
+        applyBladeErase(foamCtx, rx, ry, state.bladeAngle, 98, 20, 0.94);
+        applyBladeErase(grimeCtx, rx, ry, state.bladeAngle, 92, 16, (foamHere > 0.12 || wetHere > 0.2) ? 0.68 : 0.28);
+        applyBladeErase(wetCtx, rx, ry, state.bladeAngle, 96, 18, 0.45);
+
+        state.sludgeLoad = Math.min(1, state.sludgeLoad * 0.9 + mudHere * 0.42);
+        state.foamLoad = Math.min(1, state.foamLoad * 0.9 + foamHere * 0.46);
+
+        if (dist > 1.5 && (state.sludgeLoad > 0.12 || state.foamLoad > 0.12)) {
+          const perp = state.bladeAngle + Math.PI / 2;
+          const side = (Math.random() > 0.5 ? 1 : -1) * (34 + Math.random() * 14);
+          spawnParticle({
+            type: 'sludge',
+            x: sx + Math.cos(state.bladeAngle) * 10 + Math.cos(perp) * side,
+            y: sy + Math.sin(state.bladeAngle) * 10 + Math.sin(perp) * side,
+            vx: dx * 0.18 + (Math.random() - 0.5) * 1.4,
+            vy: dy * 0.18 + (Math.random() - 0.5) * 1.4,
+            r: 4 + Math.random() * 5, life: 1, decay: 0.045,
+            color: state.foamLoad > state.sludgeLoad ? 'rgba(244, 240, 232, 0.86)' : 'rgba(88, 64, 42, 0.82)'
+          });
+        }
+      } else if (state.sludgeLoad > 0.08 || state.foamLoad > 0.08) {
+        addFloorRunoff(sx, sy, 34,
+          state.foamLoad > state.sludgeLoad ? 'rgba(242, 238, 230, 0.28)' : 'rgba(84, 58, 36, 0.34)');
+        state.sludgeLoad *= 0.78;
+        state.foamLoad *= 0.78;
+      }
+
+    } else if (tool === 'washer') {
+      if (insideRug) {
+        const jetAngle = -Math.PI * 0.18;
+        applyBladeErase(mudCtx, rx, ry, jetAngle, 42, 16, 0.96);
+        applyBladeErase(grimeCtx, rx, ry, jetAngle, 40, 15, 0.92);
+        applyBladeErase(foamCtx, rx, ry, jetAngle, 46, 18, 0.96);
+        addMoisture(rx, ry, 28, 0.24);
+        if (Math.random() < 0.45) {
+          addFloorRunoff(sx + (Math.random() - 0.5) * 28, sy + 14, 22, 'rgba(130, 195, 240, 0.14)');
+        }
+      }
+      for (let i = 0; i < 4; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 2.8 + Math.random() * 5.2;
+        spawnParticle({
+          type: 'mist', x: sx + (Math.random() - 0.5) * 12, y: sy + (Math.random() - 0.5) * 8,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.8,
+          r: 1.5 + Math.random() * 2.8, life: 1, decay: 0.09 + Math.random() * 0.04,
+          color: 'rgba(225, 248, 255, 0.86)'
+        });
+      }
+
+    } else if (tool === 'vacuum') {
+      if (insideRug) {
+        const wetHere = sampleAlpha(wetCtx, rx, ry);
+        const dirtHere = sampleAlpha(mudCtx, rx, ry) + sampleAlpha(grimeCtx, rx, ry);
+        state.suctionWetness = state.suctionWetness * 0.78 + wetHere * 0.22;
+
+        applyBladeErase(wetCtx, rx, ry, Math.PI / 2, 82, 22, 0.95);
+        applyBladeErase(foamCtx, rx, ry, Math.PI / 2, 82, 22, 0.92);
+        applyBladeErase(mudCtx, rx, ry, Math.PI / 2, 76, 18, 0.22);
+        applyBladeErase(grimeCtx, rx, ry, Math.PI / 2, 76, 18, 0.22);
+
+        if (wetHere > 0.16 && dirtHere < 0.22 && Math.random() < 0.35) {
+          state.sparkles.push({
+            x: sx + (Math.random() - 0.5) * 66,
+            y: sy + (Math.random() - 0.5) * 18,
+            size: 5 + Math.random() * 8, life: 1, decay: 0.032, color: '#fff6c4'
+          });
+        }
+        if (wetHere > 0.08 && Math.random() < 0.8) {
+          const dropX = sx + (Math.random() - 0.5) * 56;
+          spawnParticle({
+            type: 'suction', x: dropX, y: sy + 2,
+            vx: (sx - dropX) * 0.075, vy: -2.4 - Math.random() * 2.2,
+            r: 2 + Math.random() * 2.8, life: 1, decay: 0.09,
+            color: 'rgba(210, 240, 255, 0.88)'
+          });
+        }
+      } else {
+        state.suctionWetness *= 0.85;
+      }
+    }
+  }
+
+  function strokeLine(x0, y0, x1, y1) {
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    const dist = Math.hypot(dx, dy);
+    const step = state.tool === 'washer' ? 4 : 6;
+    const steps = Math.max(1, Math.ceil(dist / step));
+    for (let i = 1; i <= steps; i++) {
+      const t = i / steps;
+      applyToolAt(x0 + dx * t, y0 + dy * t, dx / steps, dy / steps);
+    }
+    if (state.tool === 'hose' || state.tool === 'foam' || state.tool === 'washer') {
+      maskToRugShape(wetCtx);
+      if (state.tool === 'foam') maskToRugShape(foamCtx);
+    }
+  }
+
+  // =========================================================================
+  // TOOL CURSOR OVERLAY
+  // =========================================================================
+  function drawToolCursor() {
+    if (!state.pointerInside || state.comparing) return;
+    if (state.isTouch && !state.pointerDown) return;
+    const x = state.px, y = state.py;
+    const active = state.pointerDown;
+    const t = state.frame * 0.16;
+
+    ctx.save();
+
+    if (state.tool === 'hose') {
+      if (active) {
+        const g = ctx.createRadialGradient(x, y, 4, x, y, 48);
+        g.addColorStop(0, 'rgba(180, 235, 255, 0.55)');
+        g.addColorStop(0.5, 'rgba(110, 200, 250, 0.25)');
+        g.addColorStop(1, 'rgba(110, 200, 250, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, 48 + Math.sin(t * 2) * 4, 0, Math.PI * 2); ctx.fill();
+
+        ctx.strokeStyle = 'rgba(200, 242, 255, 0.78)';
+        ctx.lineWidth = 14 + Math.sin(t * 3) * 2;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x + 36, y + 32); ctx.quadraticCurveTo(x + 16, y + 8, x, y); ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(x + 34, y + 30); ctx.quadraticCurveTo(x + 15, y + 7, x, y); ctx.stroke();
+      } else {
+        ctx.strokeStyle = 'rgba(120, 210, 255, 0.6)';
+        ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
+        ctx.beginPath(); ctx.arc(x, y, 36, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      ctx.strokeStyle = '#1b6ca8'; ctx.lineWidth = 18; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(STAGE_W + 20, STAGE_H + 20); ctx.quadraticCurveTo(x + 140, y + 150, x + 46, y + 42); ctx.stroke();
+      ctx.strokeStyle = '#38a3eb'; ctx.lineWidth = 12;
+      ctx.beginPath(); ctx.moveTo(STAGE_W + 20, STAGE_H + 20); ctx.quadraticCurveTo(x + 140, y + 150, x + 46, y + 42); ctx.stroke();
+
+      ctx.translate(x + 38, y + 34); ctx.rotate(-Math.PI * 0.75);
+      ctx.fillStyle = '#eab308'; ctx.beginPath(); ctx.roundRect(-10, -11, 22, 22, 5); ctx.fill();
+      ctx.fillStyle = '#334155'; ctx.fillRect(10, -8, 10, 16);
+
+    } else if (state.tool === 'foam') {
+      if (active) {
+        const g = ctx.createRadialGradient(x, y, 6, x, y, 44);
+        g.addColorStop(0, 'rgba(255, 255, 255, 0.75)');
+        g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 44, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.arc(x, y, 34, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      }
+
+      ctx.translate(x + 34, y + 34); ctx.rotate(active ? -0.45 : -0.32);
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(-14, 0, 32, 46, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#5eead4'; ctx.beginPath(); ctx.roundRect(-10, 14, 24, 28, 7); ctx.fill();
+      ctx.fillStyle = '#0ea5e9'; ctx.beginPath(); ctx.roundRect(-22, -16, 36, 18, 6); ctx.fill();
+      ctx.fillStyle = '#0369a1'; ctx.fillRect(-30, -11, 10, 8);
+
+    } else if (state.tool === 'squeegee') {
+      ctx.translate(x, y); ctx.rotate(state.bladeAngle);
+      const waveAmt = Math.min(1, state.sludgeLoad + state.foamLoad);
+      if (active && waveAmt > 0.05) {
+        const waveW = 86, waveDepth = 6 + waveAmt * 15;
+        ctx.fillStyle = state.foamLoad > state.sludgeLoad
+          ? `rgba(248, 244, 236, ${0.65 + waveAmt * 0.3})`
+          : `rgba(88, 62, 38, ${0.65 + waveAmt * 0.3})`;
+        ctx.beginPath();
+        ctx.moveTo(6, -waveW / 2);
+        ctx.quadraticCurveTo(6 + waveDepth * 1.4, -waveW * 0.22, 6 + waveDepth, 0);
+        ctx.quadraticCurveTo(6 + waveDepth * 1.4, waveW * 0.22, 6, waveW / 2);
+        ctx.closePath(); ctx.fill();
+      }
+
+      ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(-95, -5, 86, 10, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f766e'; ctx.beginPath(); ctx.roundRect(-98, -7, 34, 14, 6); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.roundRect(-12, -48, 12, 96, 3); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0ea5e9'; ctx.beginPath(); ctx.roundRect(-2, -50, 9, 100, 2); ctx.fill();
+      ctx.fillStyle = '#0369a1'; ctx.fillRect(5, -50, 3, 100);
+
+    } else if (state.tool === 'washer') {
+      if (active) {
+        const jx = (Math.random() - 0.5) * 2.2, jy = (Math.random() - 0.5) * 2.2;
+        const jetGrad = ctx.createLinearGradient(x + 44, y + 40, x, y);
+        jetGrad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+        jetGrad.addColorStop(0.5, 'rgba(186, 238, 255, 0.72)');
+        jetGrad.addColorStop(1, 'rgba(255, 255, 255, 0.95)');
+        ctx.fillStyle = jetGrad;
+        ctx.beginPath(); ctx.moveTo(x + 40 + jx, y + 38 + jy); ctx.lineTo(x - 18, y + 8); ctx.lineTo(x + 18, y - 8); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x - 19, y + 8); ctx.lineTo(x + 19, y - 8); ctx.stroke();
+      } else {
+        ctx.strokeStyle = 'rgba(140, 235, 255, 0.8)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x - 18, y + 7); ctx.lineTo(x + 18, y - 7); ctx.stroke();
+      }
+
+      ctx.translate(x + 42, y + 40); ctx.rotate(-Math.PI * 0.75);
+      ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(-80, -4, 84, 8, 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.roundRect(2, -6, 11, 12, 3); ctx.fill();
+      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(-105, -8, 30, 16, 4); ctx.fill();
+
+    } else if (state.tool === 'vacuum') {
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 18; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x + 45, STAGE_H + 20); ctx.quadraticCurveTo(x + 16, y + 135, x, y + 52); ctx.stroke();
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 12; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(x + 45, STAGE_H + 20); ctx.quadraticCurveTo(x + 16, y + 135, x, y + 52); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = 'rgba(220, 245, 255, 0.48)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(x - 42, y - 6); ctx.lineTo(x + 42, y - 6);
+      ctx.lineTo(x + 14, y + 48); ctx.lineTo(x - 14, y + 48);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      if (active && state.suctionWetness > 0.05) {
+        ctx.save(); ctx.clip();
+        ctx.fillStyle = `rgba(210, 240, 255, ${0.35 + state.suctionWetness * 0.45})`;
+        for (let i = 0; i < 6; i++) {
+          const prog = ((state.frame * 0.12 + i * 0.22) % 1);
+          const wy = y - 4 + prog * 48;
+          const wx = x + Math.sin(i * 2.4 + state.frame * 0.2) * (1 - prog) * 30;
+          ctx.beginPath(); ctx.ellipse(wx, wy, 3 + (1 - prog) * 3, 7, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+      ctx.fillStyle = active ? '#38bdf8' : '#94a3b8';
+      ctx.beginPath(); ctx.roundRect(x - 43, y - 10, 86, 7, 3); ctx.fill();
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath(); ctx.roundRect(x - 13, y + 44, 26, 16, 4); ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // MAIN 60FPS RENDER LOOP
+  // =========================================================================
+  function renderFrame() {
+    state.frame++;
+
+    if (state.frame % 3 === 0) {
+      runoffCtx.save();
+      runoffCtx.globalCompositeOperation = 'destination-out';
+      runoffCtx.fillStyle = 'rgba(0,0,0,0.018)';
+      runoffCtx.fillRect(0, 0, STAGE_W, STAGE_H);
+      runoffCtx.restore();
+    }
+
+    ctx.drawImage(floorCanvas, 0, 0);
+    ctx.drawImage(runoffCanvas, 0, 0);
+
+    if (state.comparing) {
+      ctx.drawImage(beforeSnapCanvas, RUG_X, RUG_Y);
+    } else {
+      compCtx.clearRect(0, 0, RUG_W, RUG_H);
+      compCtx.drawImage(cleanRugCanvas, 0, 0);
+
+      compCtx.save();
+      compCtx.globalCompositeOperation = 'multiply';
+      compCtx.globalAlpha = 0.42;
+      compCtx.drawImage(wetCanvas, 0, 0);
+      compCtx.restore();
+
+      compCtx.save();
+      compCtx.globalCompositeOperation = 'screen';
+      compCtx.globalAlpha = 0.11;
+      compCtx.drawImage(wetCanvas, 0, 0);
+      compCtx.restore();
+
+      compCtx.drawImage(grimeCanvas, 0, 0);
+      compCtx.drawImage(mudCanvas, 0, 0);
+      compCtx.drawImage(foamCanvas, 0, 0);
+
+      if (state.scanPulse > 0.01) {
+        const pulseAlpha = Math.sin(state.scanPulse * Math.PI) * 0.72;
+        compCtx.save();
+        compCtx.globalCompositeOperation = 'source-atop';
+        compCtx.globalAlpha = pulseAlpha;
+
+        scanCtx.clearRect(0, 0, RUG_W, RUG_H);
+        scanCtx.globalCompositeOperation = 'source-over';
+        scanCtx.drawImage(mudCanvas, 0, 0);
+        scanCtx.drawImage(grimeCanvas, 0, 0);
+        scanCtx.globalCompositeOperation = 'source-in';
+        scanCtx.fillStyle = '#ff6b35';
+        scanCtx.fillRect(0, 0, RUG_W, RUG_H);
+        compCtx.drawImage(scanCanvas, 0, 0);
+
+        if (state.metrics.dirtClean >= 88) {
+          scanCtx.clearRect(0, 0, RUG_W, RUG_H);
+          scanCtx.globalCompositeOperation = 'source-over';
+          scanCtx.drawImage(wetCanvas, 0, 0);
+          scanCtx.globalCompositeOperation = 'source-in';
+          scanCtx.fillStyle = '#38bdf8';
+          scanCtx.fillRect(0, 0, RUG_W, RUG_H);
+          compCtx.drawImage(scanCanvas, 0, 0);
+        }
+        compCtx.restore();
+        state.scanPulse = Math.max(0, state.scanPulse - 0.016);
+      }
+
+      ctx.drawImage(compCanvas, RUG_X, RUG_Y);
+    }
+
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const p = state.particles[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.type === 'water' || p.type === 'mist') { p.vx *= 0.94; p.vy *= 0.94; }
+      else if (p.type === 'bubble') { p.x += Math.sin(state.frame * 0.1 + i) * 0.35; }
+      else if (p.type === 'sludge') { p.vx *= 0.88; p.vy *= 0.88; }
+      p.life -= p.decay;
+      if (p.life <= 0) { state.particles.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life);
+      if (p.type === 'bubble') {
+        ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+        ctx.fillStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else {
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (0.4 + p.life * 0.6), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    for (let i = state.sparkles.length - 1; i >= 0; i--) {
+      const s = state.sparkles[i];
+      s.life -= s.decay;
+      if (s.life <= 0) { state.sparkles.splice(i, 1); continue; }
+      const r = s.size * Math.sin(s.life * Math.PI);
+      ctx.save();
+      ctx.globalAlpha = s.life;
+      ctx.fillStyle = s.color;
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y - r);
+      ctx.quadraticCurveTo(s.x, s.y, s.x + r, s.y);
+      ctx.quadraticCurveTo(s.x, s.y, s.x, s.y + r);
+      ctx.quadraticCurveTo(s.x, s.y, s.x - r, s.y);
+      ctx.quadraticCurveTo(s.x, s.y, s.x, s.y - r);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    if (state.pointerDown && !state.comparing) {
+      if (state.tool !== 'squeegee') {
+        applyToolAt(state.px, state.py, 0, 0);
+        if (state.tool === 'hose' || state.tool === 'foam' || state.tool === 'washer') {
+          maskToRugShape(wetCtx);
+          if (state.tool === 'foam') maskToRugShape(foamCtx);
+        }
+      }
+      audio.modulate(state.tool, state.speed, Math.max(state.sludgeLoad, state.foamLoad));
+      state.speed *= 0.8;
+      updateMetrics(false);
+    } else {
+      state.sludgeLoad *= 0.85;
+      state.foamLoad *= 0.85;
+      state.suctionWetness *= 0.85;
+    }
+
+    drawToolCursor();
+    requestAnimationFrame(renderFrame);
+  }
+
+  // =========================================================================
+  // POINTER (MOUSE + TOUCH WITH FINGERTIP VISIBILITY OFFSET)
+  // =========================================================================
+  function getStageCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    const isTouch = e.pointerType === 'touch';
+    // On mobile touch, offset contact point slightly above fingertip so your finger never blocks the cleaning view!
+    const touchOffset = isTouch ? 24 : 0;
+    return {
+      x: (e.clientX - rect.left) * (STAGE_W / rect.width),
+      y: ((e.clientY - rect.top) * (STAGE_H / rect.height)) - touchOffset,
+      isTouch
+    };
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+    if (state.comparing) return;
+    e.preventDefault();
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    const { x, y, isTouch } = getStageCoords(e);
+    state.isTouch = isTouch;
+    state.pointerDown = true;
+    state.pointerInside = true;
+    state.px = state.prevX = x;
+    state.py = state.prevY = y;
+    state.speed = 6;
+
+    audio.startTool(state.tool);
+    applyToolAt(x, y, 0, 0);
+    if (state.tool === 'hose' || state.tool === 'foam' || state.tool === 'washer') {
+      maskToRugShape(wetCtx);
+      if (state.tool === 'foam') maskToRugShape(foamCtx);
+    }
+    updateMetrics(false);
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    const { x, y, isTouch } = getStageCoords(e);
+    state.isTouch = isTouch;
+    state.pointerInside = true;
+    const dx = x - state.px;
+    const dy = y - state.py;
+    state.speed = Math.hypot(dx, dy);
+
+    if (state.pointerDown && !state.comparing) {
+      e.preventDefault();
+      strokeLine(state.px, state.py, x, y);
+      updateMetrics(false);
+    }
+    state.prevX = state.px;
+    state.prevY = state.py;
+    state.px = x;
+    state.py = y;
+  });
+
+  function stopPointer() {
+    if (!state.pointerDown) return;
+    state.pointerDown = false;
+    audio.stopTool();
+    updateMetrics(true);
+  }
+  canvas.addEventListener('pointerup', stopPointer);
+  canvas.addEventListener('pointercancel', stopPointer);
+  canvas.addEventListener('pointerleave', () => {
+    if (!state.pointerDown) state.pointerInside = false;
+  });
+
+  // =========================================================================
+  // UI EVENTS
+  // =========================================================================
+  const toolNames = {
+    hose: '🚿 大水管 · 宽幅冲水打湿 & 冲洗泡沫',
+    foam: '🫧 泡沫剂 · 绵密泡泡溶解深层污渍',
+    squeegee: '🧹 平推铲 · 宽幅推刮泥浆与脏泡沫',
+    washer: '🔫 高压枪 · 强力扇形水刀冲净顽渍',
+    vacuum: '💨 吸水机 · 透明吸头抽干水分恢复蓬松'
+  };
+
+  function showFloatingTip(msg) {
+    const el = document.getElementById('floating-tip');
+    el.textContent = msg;
+    el.style.opacity = '1';
+    clearTimeout(state.tipTimeout);
+    state.tipTimeout = setTimeout(() => { el.style.opacity = '0'; }, 1800);
+  }
+
+  function selectTool(tool) {
+    state.tool = tool;
+    audio.playClick();
+    document.querySelectorAll('.tool-btn').forEach(btn => {
+      btn.dataset.active = String(btn.dataset.tool === tool);
+    });
+    updateToolPulse();
+    showFloatingTip(toolNames[tool]);
+  }
+
+  document.querySelectorAll('.tool-btn').forEach(btn => {
+    btn.addEventListener('click', () => selectTool(btn.dataset.tool));
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.key === '1') selectTool('hose');
+    else if (e.key === '2') selectTool('foam');
+    else if (e.key === '3') selectTool('squeegee');
+    else if (e.key === '4') selectTool('washer');
+    else if (e.key === '5') selectTool('vacuum');
+    else if (e.key.toLowerCase() === 'h') triggerScan();
+    else if (e.key.toLowerCase() === 'm') toggleSound();
+  });
+
+  function triggerScan() {
+    state.scanPulse = 1;
+    audio.playClick();
+    showFloatingTip(state.metrics.dirtClean >= 88 ? '🔍 橙色=残余污渍 · 蓝色=残余水分' : '🔍 橙色高亮处为残余污渍');
+  }
+  document.getElementById('btn-scan').addEventListener('click', triggerScan);
+
+  const btnCompare = document.getElementById('btn-compare');
+  const compareBadge = document.getElementById('compare-badge');
+  function setCompare(on) {
+    state.comparing = on;
+    compareBadge.classList.toggle('show', on);
+  }
+  btnCompare.addEventListener('pointerdown', e => { e.preventDefault(); setCompare(true); });
+  btnCompare.addEventListener('pointerup', () => setCompare(false));
+  btnCompare.addEventListener('pointerleave', () => setCompare(false));
+  btnCompare.addEventListener('pointercancel', () => setCompare(false));
+
+  function toggleSound() {
+    state.soundEnabled = !state.soundEnabled;
+    document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+    document.getElementById('sound-label').textContent = state.soundEnabled ? '音效' : '静音';
+    audio.setEnabled(state.soundEnabled);
+    if (!state.soundEnabled) audio.stopTool();
+  }
+  document.getElementById('btn-sound').addEventListener('click', toggleSound);
+
+  document.getElementById('btn-theme').addEventListener('click', () => {
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    renderWashBayFloor();
+    audio.playClick();
+  });
+
+  const rugSelect = document.getElementById('rug-select');
+  rugSelect.addEventListener('change', () => {
+    state.rugIndex = Number(rugSelect.value);
+    audio.playClick();
+    generateDirtyRug(state.rugIndex);
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    audio.playClick();
+    generateDirtyRug(state.rugIndex);
+    showFloatingTip('🔄 已换上一块崭新的脏地毯！');
+  });
+
+  document.getElementById('btn-keep-admire').addEventListener('click', () => {
+    document.getElementById('win-modal').classList.remove('show');
+  });
+
+  document.getElementById('btn-next-rug').addEventListener('click', () => {
+    state.rugIndex = (state.rugIndex + 1) % 4;
+    rugSelect.value = String(state.rugIndex);
+    audio.playClick();
+    generateDirtyRug(state.rugIndex);
+    selectTool('hose');
+  });
+
+  if (prefersDark && prefersDark.addEventListener) {
+    prefersDark.addEventListener('change', e => {
+      applyTheme(e.matches ? 'dark' : 'light');
+      renderWashBayFloor();
+    });
+  }
+
+  // Bootstrap
+  renderWashBayFloor();
+  generateDirtyRug(0);
+  updateToolPulse();
+  requestAnimationFrame(renderFrame);
+})();
+</script>
+</body>
+</html>
